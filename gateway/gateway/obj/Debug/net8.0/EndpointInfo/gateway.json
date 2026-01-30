@@ -1,0 +1,1199 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "API Gateway",
+    "description": "API Gateway with Eureka Service Discovery",
+    "version": "v1"
+  },
+  "paths": {
+    "/configuration": {
+      "get": {
+        "tags": [
+          "FileConfiguration"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FileConfiguration"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileConfiguration"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileConfiguration"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileConfiguration"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FileConfiguration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/outputcache/{region}": {
+      "delete": {
+        "tags": [
+          "OutputCache"
+        ],
+        "parameters": [
+          {
+            "name": "region",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/WeatherForecast": {
+      "get": {
+        "tags": [
+          "WeatherForecast"
+        ],
+        "operationId": "GetWeatherForecast",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/WeatherForecast"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AggregateRouteConfig": {
+        "type": "object",
+        "properties": {
+          "RouteKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "Parameter": {
+            "type": "string",
+            "nullable": true
+          },
+          "JsonPath": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileAggregateRoute": {
+        "type": "object",
+        "properties": {
+          "Aggregator": {
+            "type": "string",
+            "nullable": true
+          },
+          "Priority": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "RouteIsCaseSensitive": {
+            "type": "boolean"
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "RouteKeysConfig": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AggregateRouteConfig"
+            },
+            "nullable": true
+          },
+          "UpstreamHeaderTemplates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "UpstreamHost": {
+            "type": "string",
+            "nullable": true
+          },
+          "UpstreamHttpMethod": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "UpstreamPathTemplate": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileAuthenticationOptions": {
+        "type": "object",
+        "properties": {
+          "AllowedScopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "AllowAnonymous": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "AuthenticationProviderKey": {
+            "type": "string",
+            "nullable": true,
+            "deprecated": true
+          },
+          "AuthenticationProviderKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "HasScheme": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "HasScope": {
+            "type": "boolean",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileCacheOptions": {
+        "type": "object",
+        "properties": {
+          "TtlSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true
+          },
+          "Header": {
+            "type": "string",
+            "nullable": true
+          },
+          "EnableContentHashing": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileConfiguration": {
+        "type": "object",
+        "properties": {
+          "Routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileRoute"
+            },
+            "nullable": true
+          },
+          "DynamicRoutes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileDynamicRoute"
+            },
+            "nullable": true
+          },
+          "Aggregates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileAggregateRoute"
+            },
+            "nullable": true
+          },
+          "GlobalConfiguration": {
+            "$ref": "#/components/schemas/FileGlobalConfiguration"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileDynamicRoute": {
+        "type": "object",
+        "properties": {
+          "AuthenticationOptions": {
+            "$ref": "#/components/schemas/FileAuthenticationOptions"
+          },
+          "CacheOptions": {
+            "$ref": "#/components/schemas/FileCacheOptions"
+          },
+          "DownstreamHttpVersionPolicy": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamHttpVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamScheme": {
+            "type": "string",
+            "nullable": true
+          },
+          "HttpHandlerOptions": {
+            "$ref": "#/components/schemas/FileHttpHandlerOptions"
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true
+          },
+          "LoadBalancerOptions": {
+            "$ref": "#/components/schemas/FileLoadBalancerOptions"
+          },
+          "Metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "QoSOptions": {
+            "$ref": "#/components/schemas/FileQoSOptions"
+          },
+          "RateLimitOptions": {
+            "$ref": "#/components/schemas/FileRateLimitByHeaderRule"
+          },
+          "ServiceName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ServiceNamespace": {
+            "type": "string",
+            "nullable": true
+          },
+          "Timeout": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "RateLimitRule": {
+            "$ref": "#/components/schemas/FileRateLimitByHeaderRule"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalAuthenticationOptions": {
+        "type": "object",
+        "properties": {
+          "AllowedScopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "AllowAnonymous": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "AuthenticationProviderKey": {
+            "type": "string",
+            "nullable": true,
+            "deprecated": true
+          },
+          "AuthenticationProviderKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "HasScheme": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "HasScope": {
+            "type": "boolean",
+            "readOnly": true
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalCacheOptions": {
+        "type": "object",
+        "properties": {
+          "TtlSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Region": {
+            "type": "string",
+            "nullable": true
+          },
+          "Header": {
+            "type": "string",
+            "nullable": true
+          },
+          "EnableContentHashing": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalConfiguration": {
+        "type": "object",
+        "properties": {
+          "AuthenticationOptions": {
+            "$ref": "#/components/schemas/FileGlobalAuthenticationOptions"
+          },
+          "BaseUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "CacheOptions": {
+            "$ref": "#/components/schemas/FileGlobalCacheOptions"
+          },
+          "DownstreamHeaderTransform": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "DownstreamHttpVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamHttpVersionPolicy": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamScheme": {
+            "type": "string",
+            "nullable": true
+          },
+          "HttpHandlerOptions": {
+            "$ref": "#/components/schemas/FileGlobalHttpHandlerOptions"
+          },
+          "LoadBalancerOptions": {
+            "$ref": "#/components/schemas/FileGlobalLoadBalancerOptions"
+          },
+          "Metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "MetadataOptions": {
+            "$ref": "#/components/schemas/FileMetadataOptions"
+          },
+          "QoSOptions": {
+            "$ref": "#/components/schemas/FileGlobalQoSOptions"
+          },
+          "RateLimitOptions": {
+            "$ref": "#/components/schemas/FileGlobalRateLimitByHeaderRule"
+          },
+          "RequestIdKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "SecurityOptions": {
+            "$ref": "#/components/schemas/FileSecurityOptions"
+          },
+          "ServiceDiscoveryProvider": {
+            "$ref": "#/components/schemas/FileServiceDiscoveryProvider"
+          },
+          "Timeout": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "UpstreamHeaderTransform": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalHttpHandlerOptions": {
+        "type": "object",
+        "properties": {
+          "AllowAutoRedirect": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "MaxConnectionsPerServer": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "PooledConnectionLifetimeSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "UseCookieContainer": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "UseProxy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "UseTracing": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalLoadBalancerOptions": {
+        "type": "object",
+        "properties": {
+          "Expiry": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true
+          },
+          "Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalQoSOptions": {
+        "type": "object",
+        "properties": {
+          "DurationOfBreak": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "BreakDuration": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "ExceptionsAllowedBeforeBreaking": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "MinimumThroughput": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "FailureRatio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SamplingDuration": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "TimeoutValue": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "Timeout": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileGlobalRateLimitByHeaderRule": {
+        "type": "object",
+        "properties": {
+          "EnableRateLimiting": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "EnableHeaders": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Limit": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "Period": {
+            "type": "string",
+            "nullable": true
+          },
+          "PeriodTimespan": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "deprecated": true
+          },
+          "Wait": {
+            "type": "string",
+            "nullable": true
+          },
+          "StatusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "QuotaMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "KeyPrefix": {
+            "type": "string",
+            "nullable": true
+          },
+          "ClientIdHeader": {
+            "type": "string",
+            "nullable": true
+          },
+          "ClientWhitelist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "DisableRateLimitHeaders": {
+            "type": "boolean",
+            "nullable": true,
+            "deprecated": true
+          },
+          "HttpStatusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "QuotaExceededMessage": {
+            "type": "string",
+            "nullable": true,
+            "deprecated": true
+          },
+          "RateLimitCounterPrefix": {
+            "type": "string",
+            "nullable": true,
+            "deprecated": true
+          },
+          "RouteKeys": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileHostAndPort": {
+        "type": "object",
+        "properties": {
+          "Host": {
+            "type": "string",
+            "nullable": true
+          },
+          "Port": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileHttpHandlerOptions": {
+        "type": "object",
+        "properties": {
+          "AllowAutoRedirect": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "MaxConnectionsPerServer": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "PooledConnectionLifetimeSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "UseCookieContainer": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "UseProxy": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "UseTracing": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileLoadBalancerOptions": {
+        "type": "object",
+        "properties": {
+          "Expiry": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true
+          },
+          "Type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileMetadataOptions": {
+        "type": "object",
+        "properties": {
+          "CurrentCulture": {
+            "type": "string",
+            "nullable": true
+          },
+          "NumberStyle": {
+            "type": "string",
+            "nullable": true
+          },
+          "Separators": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "StringSplitOption": {
+            "type": "string",
+            "nullable": true
+          },
+          "TrimChars": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileQoSOptions": {
+        "type": "object",
+        "properties": {
+          "DurationOfBreak": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "BreakDuration": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "ExceptionsAllowedBeforeBreaking": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "MinimumThroughput": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "FailureRatio": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "SamplingDuration": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "TimeoutValue": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "Timeout": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileRateLimitByHeaderRule": {
+        "type": "object",
+        "properties": {
+          "EnableRateLimiting": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "EnableHeaders": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "Limit": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "Period": {
+            "type": "string",
+            "nullable": true
+          },
+          "PeriodTimespan": {
+            "type": "number",
+            "format": "double",
+            "nullable": true,
+            "deprecated": true
+          },
+          "Wait": {
+            "type": "string",
+            "nullable": true
+          },
+          "StatusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "QuotaMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "KeyPrefix": {
+            "type": "string",
+            "nullable": true
+          },
+          "ClientIdHeader": {
+            "type": "string",
+            "nullable": true
+          },
+          "ClientWhitelist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "DisableRateLimitHeaders": {
+            "type": "boolean",
+            "nullable": true,
+            "deprecated": true
+          },
+          "HttpStatusCode": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true,
+            "deprecated": true
+          },
+          "QuotaExceededMessage": {
+            "type": "string",
+            "nullable": true,
+            "deprecated": true
+          },
+          "RateLimitCounterPrefix": {
+            "type": "string",
+            "nullable": true,
+            "deprecated": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileRoute": {
+        "type": "object",
+        "properties": {
+          "AuthenticationOptions": {
+            "$ref": "#/components/schemas/FileAuthenticationOptions"
+          },
+          "CacheOptions": {
+            "$ref": "#/components/schemas/FileCacheOptions"
+          },
+          "DownstreamHttpVersionPolicy": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamHttpVersion": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamScheme": {
+            "type": "string",
+            "nullable": true
+          },
+          "HttpHandlerOptions": {
+            "$ref": "#/components/schemas/FileHttpHandlerOptions"
+          },
+          "Key": {
+            "type": "string",
+            "nullable": true
+          },
+          "LoadBalancerOptions": {
+            "$ref": "#/components/schemas/FileLoadBalancerOptions"
+          },
+          "Metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "QoSOptions": {
+            "$ref": "#/components/schemas/FileQoSOptions"
+          },
+          "RateLimitOptions": {
+            "$ref": "#/components/schemas/FileRateLimitByHeaderRule"
+          },
+          "ServiceName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ServiceNamespace": {
+            "type": "string",
+            "nullable": true
+          },
+          "Timeout": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "AddClaimsToRequest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "AddHeadersToRequest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "AddQueriesToRequest": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "ChangeDownstreamPathTemplate": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "DangerousAcceptAnyServerCertificateValidator": {
+            "type": "boolean"
+          },
+          "DelegatingHandlers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "DownstreamHeaderTransform": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "DownstreamHostAndPorts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileHostAndPort"
+            },
+            "nullable": true
+          },
+          "DownstreamHttpMethod": {
+            "type": "string",
+            "nullable": true
+          },
+          "DownstreamPathTemplate": {
+            "type": "string",
+            "nullable": true
+          },
+          "FileCacheOptions": {
+            "$ref": "#/components/schemas/FileCacheOptions"
+          },
+          "Priority": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "RequestIdKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "RouteClaimsRequirement": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "nullable": true
+            },
+            "nullable": true
+          },
+          "RouteIsCaseSensitive": {
+            "type": "boolean"
+          },
+          "SecurityOptions": {
+            "$ref": "#/components/schemas/FileSecurityOptions"
+          },
+          "UpstreamHeaderTemplates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "UpstreamHeaderTransform": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "UpstreamHost": {
+            "type": "string",
+            "nullable": true
+          },
+          "UpstreamHttpMethod": {
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "UpstreamPathTemplate": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileSecurityOptions": {
+        "type": "object",
+        "properties": {
+          "IPAllowedList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "IPBlockedList": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "ExcludeAllowedFromBlocked": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FileServiceDiscoveryProvider": {
+        "type": "object",
+        "properties": {
+          "Scheme": {
+            "type": "string",
+            "nullable": true
+          },
+          "Host": {
+            "type": "string",
+            "nullable": true
+          },
+          "Port": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Type": {
+            "type": "string",
+            "nullable": true
+          },
+          "Token": {
+            "type": "string",
+            "nullable": true
+          },
+          "ConfigurationKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "PollingInterval": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "Namespace": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WeatherForecast": {
+        "type": "object",
+        "properties": {
+          "Date": {
+            "type": "string",
+            "format": "date"
+          },
+          "TemperatureC": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "TemperatureF": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          },
+          "Summary": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
